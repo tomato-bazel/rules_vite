@@ -1,29 +1,32 @@
-load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
-load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
-load("@stardoc//stardoc:stardoc.bzl", "stardoc")
+load("@rules_readme//readme:module.bzl", "api_docs", "module_readme")
 
-package(default_visibility = ["//visibility:public"])
-
-# Reference docs are stardoc-generated *and* committed to source. The
-# diff_test gates assert the committed file matches what stardoc
-# produces from the .bzl docstrings; CI fails if someone changes a
-# rule without running `bazel run //docs:update`.
-
-stardoc(
-    name = "defs_doc",
-    out = "defs.md.generated",
-    input = "//vite:defs.bzl",
-    deps = ["//vite:defs_bzl"],
-)
-
-diff_test(
-    name = "defs_doc_up_to_date",
-    file1 = "defs.md",
-    file2 = ":defs_doc",
-)
-
-sh_binary(
+# bazel run //docs:update writes these pages from the docstrings.
+api_docs(
     name = "update",
-    srcs = ["update.sh"],
-    data = [":defs_doc"],
+    docs = {
+        "defs.md": [
+            "//vite:defs.bzl",
+            "//vite:defs_bzl",
+        ],
+    },
+)
+
+# The README is generated: edit README.md.tmpl, then bazel run //docs:module_readme.write.
+module_readme(
+    name = "module_readme",
+    setup = """
+bazel_dep(name = "aspect_rules_js", version = "3.1.2")
+bazel_dep(name = "rules_nodejs", version = "6.7.4")
+
+node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node")
+node.toolchain(node_version = "22.11.0")
+
+npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")
+npm.npm_translate_lock(
+    name = "npm",
+    pnpm_lock = "//:pnpm-lock.yaml",  # must include vitest
+)
+use_repo(npm, "npm")
+""",
+    template = "README.md.tmpl",
 )
