@@ -4,6 +4,11 @@ All notable changes to rules_vite. The format is loosely
 [Keep a Changelog](https://keepachangelog.com/) — version headers
 mirror the published bazel-registry entries.
 
+## 0.1.1 — test results per test case
+
+- `vitest_test` writes the JUnit file that Bazel publishes, so each test case appears with its own time.
+- `VITEST_COVERAGE=1` writes a Cobertura report into the undeclared outputs. It needs `@vitest/coverage-v8` in `deps`.
+
 ## 0.1.0 — initial release
 
 - Initial release of Bazel rules for [Vitest] under
