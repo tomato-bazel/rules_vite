@@ -16,7 +16,7 @@ bazel_dep(name = "aspect_rules_js", version = "3.1.2")
 
 # Dev-only: docs/BUILD.bazel uses stardoc to generate the .md
 # reference docs and diff-test them against the committed copies.
-bazel_dep(name = "rules_readme", version = "0.0.5", dev_dependency = True)
+bazel_dep(name = "rules_readme", version = "0.0.6", dev_dependency = True)
 
 # Dev-only: docs/update.sh runs as `bazel run //docs:update` to copy
 # regenerated .md files back into the source tree. rules_shell hosts
