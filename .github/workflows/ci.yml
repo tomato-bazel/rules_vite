@@ -68,7 +68,7 @@ jobs:
           printf 'home=%s\npath=%s\nbash-env=%s\n' "$scratch/home" "$isolated_path" "$scratch/cpu-affinity.sh" >> "$GITHUB_OUTPUT"
       - name: Build and test with published Roma
         id: qualification
-        uses: tomato-bazel/setup-tbzl/roma@b18a4cdd536bc8ca3cc1c092bbded964a656c8a0
+        uses: tomato-bazel/setup-tbzl/roma@v1
         env:
           BASH_ENV: ${{ steps.environment.outputs.bash-env }}
           HOME: ${{ steps.environment.outputs.home }}
