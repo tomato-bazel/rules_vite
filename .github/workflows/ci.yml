@@ -68,7 +68,7 @@ jobs:
           printf 'home=%s\npath=%s\nbash-env=%s\n' "$scratch/home" "$isolated_path" "$scratch/cpu-affinity.sh" >> "$GITHUB_OUTPUT"
       - name: Build and test with published Roma
         id: qualification
-        uses: tomato-bazel/setup-tbzl/roma@d4198ff8b1317fa5d1f86e5b2bbe9d2d51d139ab
+        uses: tomato-bazel/setup-tbzl/roma@b18a4cdd536bc8ca3cc1c092bbded964a656c8a0
         env:
           BASH_ENV: ${{ steps.environment.outputs.bash-env }}
           HOME: ${{ steps.environment.outputs.home }}
@@ -78,9 +78,6 @@ jobs:
           BAZEL_BINDIR: '.'
           ROMA_REPOSITORY_INPUT_ROOTS: /usr/bin:/usr/lib:/usr/include:/usr/local/include
         with:
-          version: v0.1.0-alpha.8
-          source: b846174b84f157193fb6f14d41f70abf86146d27
-          sha256: eecf92ab1f1fd1238db9fd9358ed9d6fbb94ad690c20b082a034d0ab1571f863
           release-token: ${{ steps.roma_read.outputs.token }}
           resolve-native-modules: 'true'
           registries: |
